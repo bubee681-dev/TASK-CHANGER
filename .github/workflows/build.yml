@@ -25,6 +25,7 @@ jobs:
 
       - name: Build APK
         run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z" -d _src; done
           F=$(find . -name settings.gradle -not -path './.git/*' | head -n1)
           if [ -z "$F" ]; then
             echo "settings.gradle not found. Files in the repo:"
