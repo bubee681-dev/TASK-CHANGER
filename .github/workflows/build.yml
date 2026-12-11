@@ -25,7 +25,13 @@ jobs:
 
       - name: Build APK
         run: |
-          DIR=$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -n1)")
+          F=$(find . -name settings.gradle -not -path './.git/*' | head -n1)
+          if [ -z "$F" ]; then
+            echo "settings.gradle not found. Files in the repo:"
+            find . -not -path './.git/*' -type f | head -50
+            exit 1
+          fi
+          DIR=$(dirname "$F")
           cd "$DIR"
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/TaskChanger.apk"
